@@ -6,7 +6,7 @@ import ConversionPixels from "@/components/ConversionPixels";
 import Providers from "@/components/Providers";
 import { SITE_URL, ROOMS, SITE_CONFIG } from "@/lib/constants";
 import { displayFont, bodyFont, accentFont } from "@/lib/fonts";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 
 // Preferred canonical origin (www HTTPS). Never default to the bare/non-www host,
 // otherwise the canonical tag will mismatch the URL all variants redirect to.
