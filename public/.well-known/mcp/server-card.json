@@ -1,0 +1,39 @@
+{
+  "name": "Kalappura Houseboats",
+  "version": "1.0.0",
+  "description": "Read-only agent endpoint for Kalappura Houseboats & Tours, private houseboats in Alleppey (Alappuzha), Kerala. Exposes verified business facts, package rates and key site pages as tools.",
+  "endpoint": "https://www.alleppeyhouseboat.online/api/mcp",
+  "transport": {
+    "type": "https-json"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "kalappura_houseboat_facts",
+      "description": "Verified business facts: location, phone, boat sizes, schedule, meals, payment and cancellation terms."
+    },
+    {
+      "name": "kalappura_houseboat_packages",
+      "description": "Package tiers with per-room-per-night rates, AC hours, menu and cruise-stop differences, GST and child pricing."
+    },
+    {
+      "name": "kalappura_site_pages",
+      "description": "Key page URLs for booking, prices, packages, boats, FAQs, policies and guides."
+    }
+  ],
+  "documentationUrl": "https://www.alleppeyhouseboat.online/llms.txt",
+  "contact": {
+    "name": "Kalappura Houseboats & Tours",
+    "email": "info@kalappurahouseboats.com"
+  }
+}

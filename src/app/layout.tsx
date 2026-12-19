@@ -4,6 +4,7 @@ import GoogleAnalytics from "@/components/GoogleAnalytics";
 import GoogleTagManager, { GoogleTagManagerNoScript } from "@/components/GoogleTagManager";
 import ConversionPixels from "@/components/ConversionPixels";
 import Providers from "@/components/Providers";
+import WebMcpTools from "@/components/WebMcpTools";
 import { SITE_URL, ROOMS, SITE_CONFIG } from "@/lib/constants";
 import { displayFont, bodyFont, accentFont } from "@/lib/fonts";
 import { Analytics } from "@vercel/analytics/react";
@@ -115,6 +116,16 @@ export default function RootLayout({
         "@id": `${baseUrl}/#organization`,
         name: "Kalappura Houseboats & Tours",
         url: baseUrl,
+        telephone: SITE_CONFIG.phone,
+        email: SITE_CONFIG.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: `${SITE_CONFIG.address.line1}, ${SITE_CONFIG.address.line2}`,
+          addressLocality: SITE_CONFIG.address.city,
+          addressRegion: SITE_CONFIG.address.state,
+          postalCode: SITE_CONFIG.address.pin,
+          addressCountry: "IN",
+        },
         logo: {
           "@type": "ImageObject",
           url: `${baseUrl}/images/gallery/drone-1.jpg`,
@@ -240,6 +251,8 @@ export default function RootLayout({
         <Providers>
           {children}
         </Providers>
+        {/* WebMCP tool registration for in-browser agents */}
+        <WebMcpTools />
         {/* Vercel Web Analytics — privacy-friendly visitor tracking dashboard */}
         <Analytics />
       </body>

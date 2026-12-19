@@ -364,7 +364,19 @@ function BookingContent() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-8">
           <motion.form initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}
-            onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 md:p-8 shadow-card border border-gray-100 space-y-8">
+            onSubmit={handleSubmit} className="bg-white rounded-3xl p-6 md:p-8 shadow-card border border-gray-100 space-y-8"
+            ref={(el) => {
+              // WebMCP form annotation (SEP-596): expose the booking form to
+              // in-browser agents. Set imperatively because motion.form's prop
+              // types reject unknown attributes.
+              if (el) {
+                el.setAttribute("toolname", "book_houseboat");
+                el.setAttribute(
+                  "tooldescription",
+                  "Book a private Alleppey houseboat: choose boat size, package, dates and guest details. 20% advance confirms the booking; balance is paid at the property."
+                );
+              }
+            }}>
 
             {/* 1. Guest Information */}
             <div>

@@ -13,6 +13,10 @@ export default function robots(): MetadataRoute.Robots {
   const disallow = ["/admin", "/admin/*", "/api/", "/api/*", "/booking/success", "/payment"];
 
   return {
+    // Content-Signal: declare how site content may be reused — indexed for
+    // search/answer engines, but not used for model training.
+    "Content-Signal": "search=yes, ai-train=no",
+
     rules: [
       // Default: allow everything except private/transactional paths.
       { userAgent: "*", allow: "/", disallow: [...disallow, "/_next/"] },
@@ -28,5 +32,5 @@ export default function robots(): MetadataRoute.Robots {
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,
-  };
+  } as MetadataRoute.Robots;
 }
