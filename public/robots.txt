@@ -1,0 +1,61 @@
+# robots.txt for search engines & AI assistants — Kalappura Houseboats
+# No search or AI crawler is blocked; only private/transactional paths are.
+# Content-Signal (SEP-436): how this site's content may be reused.
+Content-Signal: search=yes, ai-train=no
+
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /api/*
+Disallow: /booking/success
+Disallow: /payment
+Disallow: /_next/
+
+User-Agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /api/*
+Disallow: /booking/success
+Disallow: /payment
+
+User-Agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /api/*
+Disallow: /booking/success
+Disallow: /payment
+
+User-Agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /api/*
+Disallow: /booking/success
+Disallow: /payment
+
+User-Agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /api/*
+Disallow: /booking/success
+Disallow: /payment
+
+User-Agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /admin/*
+Disallow: /api/
+Disallow: /api/*
+Disallow: /booking/success
+Disallow: /payment
+
+Sitemap: https://www.alleppeyhouseboat.online/sitemap.xml
