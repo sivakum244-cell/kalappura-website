@@ -3,9 +3,9 @@ import HomeContent from "@/components/HomeContent";
 import { FAQS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: { absolute: "Alleppey Houseboat Booking | Private AC Boats ₹15,000+" },
+  title: { absolute: "Alleppey Houseboat Booking | Kalappura Houseboats" },
   description:
-    "Book a private AC houseboat in Alleppey direct. 1-3 bedroom boats, all meals and cruise included. 20% advance, rest on arrival. Chat on WhatsApp.",
+    "Explore private houseboats in Alleppey, Kerala, including a new four-bedroom option. Ask about overnight stays and a proposed 6-day Kochi–Alleppey cruise.",
   keywords: [
     "Alleppey houseboat",
     "Alleppey houseboat booking",
@@ -17,15 +17,17 @@ export const metadata: Metadata = {
     "private houseboat Alleppey",
     "best houseboat in Alleppey",
     "houseboat in Alleppey",
+    "four bedroom houseboat Alleppey",
+    "Kochi to Alleppey houseboat cruise",
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
-    title: "Alleppey Houseboat Booking | Private AC Boats ₹15,000+",
+    title: "Alleppey Houseboat Booking | Kalappura Houseboats",
     description:
-      "Book a private AC houseboat in Alleppey direct. 1-3 bedroom boats, all meals and cruise included. 20% advance, rest on arrival.",
+      "Explore private houseboats in Alleppey, including our new four-bedroom option and proposed 6-day Kochi–Alleppey cruise. Enquire directly.",
     url: "/",
     images: [
       {
@@ -83,7 +85,6 @@ export default function Home() {
       "Private AC houseboat in Alleppey with all meals (lunch, evening tea, dinner, breakfast) and an overnight backwater cruise. Standard rate per room per night; 18% GST additional.",
     price: "15000",
     priceCurrency: "INR",
-    availability: "https://schema.org/InStock",
     url: "https://www.alleppeyhouseboat.online/booking",
     seller: {
       "@type": "LodgingBusiness",

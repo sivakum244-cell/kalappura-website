@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Kalappura Houseboats",
   },
   description:
-    "Book private luxury houseboats in Alleppey, Kerala. 1, 2 & 3 bedroom AC boats with all meals & backwater cruise. Best price guarantee, instant confirmation.",
+    "Explore private houseboats and backwater cruises in Alleppey, Kerala. Enquire directly about a suitable boat, rates and availability.",
   keywords: [
     "Alleppey houseboat",
     "Alappuzha houseboat",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kalappura Houseboats | Private Luxury Houseboats in Alleppey, Kerala",
     description:
-      "Book 1, 2 or 3 bedroom private houseboats in Alleppey. All meals included, AC rooms, backwater cruise through Vembanad Lake & Kerala canals. Best price guarantee.",
+      "Explore private houseboats in Alleppey, Kerala, with overnight backwater packages, a new four-bedroom option and cruise enquiries.",
     type: "website",
     locale: "en_IN",
     siteName: "Kalappura Houseboats & Tours",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kalappura Houseboats | Alleppey Houseboat Booking",
     description:
-      "Private luxury houseboats in Alleppey, Kerala. 1-3 bedroom AC boats, all meals included. Book direct for best prices.",
+      "Explore private houseboats and backwater cruises in Alleppey, Kerala. Enquire directly about your dates and group size.",
     images: [`${baseUrl}/images/gallery/drone-1.jpg`],
   },
   robots: {
@@ -182,7 +182,6 @@ export default function RootLayout({
         ],
         numberOfRooms: ROOMS.reduce((sum, r) => sum + r.bedrooms, 0),
         priceRange: "₹15,000 - ₹24,000",
-        starRating: { "@type": "Rating", ratingValue: "5" },
         // Aggregate guest rating — exposed so Google can show star ratings in
         // results. SITE_CONFIG.rating is stored on a 10-point scale, scaled to 5
         // for schema.org. Kept in sync with constants to avoid drift.
@@ -208,7 +207,6 @@ export default function RootLayout({
           priceCurrency: "INR",
           price: room.price,
           url: `${baseUrl}/rooms/${room.slug}`,
-          availability: "https://schema.org/InStock",
         })),
         checkinTime: "12:00",
         checkoutTime: "09:00",

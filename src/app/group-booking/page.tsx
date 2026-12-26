@@ -115,6 +115,7 @@ export default function GroupBookingPage() {
           no one gets left behind.
         </p>
 
+        <p className="mb-6 rounded-xl border border-gold-200 bg-gold-50 p-4 text-gray-700">Planning for a larger group? <Link href="/four-bedroom-houseboat" className="font-semibold text-gold-700 hover:underline">Explore our new four-bedroom houseboat</Link> and request a tailored quote. Capacity and availability will be confirmed by our team.</p>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="p-5 bg-gray-50 rounded-2xl">
             <h3 className="font-semibold text-gray-900 mb-1">2 Bedroom Houseboat — up to 6</h3>

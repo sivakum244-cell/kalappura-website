@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import BookingEngine from "./BookingEngine";
-import { SITE_CONFIG } from "@/lib/constants";
+import { SITE_CONFIG, WHATSAPP_BOOKING_MODE } from "@/lib/constants";
 import { trackLead } from "@/components/ConversionPixels";
 
 const heroImages = [
@@ -158,8 +158,8 @@ export default function Hero() {
                   <span className="text-backwater-400 text-lg">🚢</span>
                 </div>
                 <div>
-                  <p className="text-white text-sm font-semibold">3 Boat Types</p>
-                  <p className="text-white/50 text-xs">1, 2 & 3 Bedroom</p>
+                  <p className="text-white text-sm font-semibold">1–3 Bedrooms Online</p>
+                  <p className="text-white/50 text-xs">4-bedroom by enquiry</p>
                 </div>
               </div>
             </motion.div>
@@ -199,7 +199,7 @@ export default function Hero() {
               transition={{ delay: 1.4 }}
               className="flex flex-wrap gap-4 mt-8 pt-8 border-t border-white/10"
             >
-              {["Best Price Guarantee", "Instant Confirmation", "Free Cancellation*", "20% Advance Only"].map((badge) => (
+              {["Direct Booking", WHATSAPP_BOOKING_MODE ? "Availability Confirmed by Team" : "Online Booking", "Free Cancellation*", "20% Advance Only"].map((badge) => (
                 <span key={badge} className="flex items-center gap-1.5 text-xs text-white/60">
                   <svg aria-hidden="true" focusable="false" className="w-3 h-3 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                     <path d="M20 6L9 17l-5-5" />

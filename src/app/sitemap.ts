@@ -152,6 +152,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    // Enquiry-focused pages for the new boat and proposed extended cruise.
+    { url: `${baseUrl}/four-bedroom-houseboat`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/kochi-to-alleppey-cruise`, changeFrequency: "monthly", priority: 0.8 },
     // Blog
     {
       url: `${baseUrl}/blog`,

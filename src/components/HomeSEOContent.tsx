@@ -32,8 +32,8 @@ export default function HomeSEOContent() {
             </p>
             <p>
               Kalappura Houseboats offers a private, luxury houseboat experience on
-              the backwaters of Alleppey (Alappuzha), Kerala. Our fleet of traditional
-              kettuvallam houseboats are available with 1, 2, or 3 bedrooms — all
+              the backwaters of Alleppey (Alappuzha), Kerala. Our regular online enquiry options include traditional
+              kettuvallam houseboats with 1, 2, or 3 bedrooms — all
               with air conditioning, private bathrooms, and an onboard kitchen
               serving authentic Kerala cuisine. Cruise the backwaters of Vembanad
               Lake, the coconut-lined canals of Kuttanad, and the quiet lagoons that
@@ -53,6 +53,9 @@ export default function HomeSEOContent() {
               with a cruise through Vembanad Lake, Punnamada Lake, and the village
               canals of Kainakari and Kuppappuram — surrounded by paddy fields,
               coconut groves, and the birdlife of the Kuttanad wetlands.
+            </p>
+            <p>
+              For larger groups, explore our <Link href="/four-bedroom-houseboat" className="text-gold-600 hover:underline">new four-bedroom houseboat</Link>. For a longer journey, enquire about our proposed <Link href="/kochi-to-alleppey-cruise" className="text-gold-600 hover:underline">5-night, 6-day Kochi to Alleppey cruise</Link>. Rates, availability and arrangements for both are confirmed directly by our team.
             </p>
             <p>
               We offer three{" "}
