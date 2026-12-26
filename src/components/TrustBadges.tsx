@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { SITE_CONFIG } from "@/lib/constants";
 
 export default function TrustBadges() {
   const ref = useRef(null);
@@ -25,11 +26,11 @@ export default function TrustBadges() {
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-xl font-bold text-[#003580]">9.8</span>
+                <span className="text-xl font-bold text-[#003580]">{SITE_CONFIG.rating}</span>
                 <span className="text-xs font-medium text-gray-500">/10</span>
               </div>
               <p className="text-xs text-gray-600 font-medium">Booking.com Rating</p>
-              <p className="text-[10px] text-gray-400">Exceptional • Guest Favourite</p>
+              <p className="text-[10px] text-gray-400">Guest rating shown on this site</p>
             </div>
           </div>
 

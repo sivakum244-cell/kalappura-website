@@ -11,9 +11,9 @@ const benefits = [
         <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
       </svg>
     ),
-    title: "Best Price Guarantee",
-    description: "Book direct and get the lowest price. We match any OTA rate plus give you an extra 10% off.",
-    highlight: "Save 10-25%",
+    title: "Clear Direct Quote",
+    description: "Ask our team for the total price for your travel dates, package and boat before confirming.",
+    highlight: "Direct Enquiry",
   },
   {
     icon: (
@@ -23,7 +23,7 @@ const benefits = [
     ),
     title: "Flexible Cancellation",
     description: "Plans change, we understand. Free cancellation up to 7 days before your arrival date.",
-    highlight: "Risk-Free",
+    highlight: "Flexible Terms",
   },
   {
     icon: (
@@ -41,9 +41,9 @@ const benefits = [
         <path d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
       </svg>
     ),
-    title: "Exclusive Direct Offers",
-    description: "Complimentary upgrades, welcome drinks, and special experiences only for direct bookers.",
-    highlight: "VIP Perks",
+    title: "Personal Booking Support",
+    description: "Discuss your itinerary, dietary preferences and special requests directly with our team.",
+    highlight: "Tailored Stay",
   },
 ];
 
@@ -66,8 +66,7 @@ export default function WhyBookDirect() {
           </span>
           <h2 className="section-title">Why Book Direct?</h2>
           <p className="section-subtitle mx-auto">
-            Skip the middleman. Book directly with us and enjoy exclusive benefits
-            you won&apos;t find anywhere else.
+            Speak directly with the Kalappura team to discuss your boat, travel dates and booking arrangements.
           </p>
         </motion.div>
 

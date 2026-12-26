@@ -14,6 +14,8 @@ export default function Footer() {
     { name: "How to Reach", href: "/how-to-reach" },
     { name: "Guest Photos", href: "/guest-photos" },
     { name: "Group Booking", href: "/group-booking" },
+    { name: "Four-Bedroom Houseboat", href: "/four-bedroom-houseboat" },
+    { name: "Kochi to Alleppey Cruise", href: "/kochi-to-alleppey-cruise" },
     { name: "FAQ", href: "/faq" },
     { name: "Blog", href: "/blog" },
     { name: "Book Direct", href: "/book-now" },

@@ -29,8 +29,7 @@ export default function Rooms() {
           </span>
           <h2 className="section-title">Choose Your Houseboat</h2>
           <p className="section-subtitle mx-auto">
-            Three houseboat types to suit every group size.
-            Each features traditional Kerala architecture with modern luxury.
+            Compare our three online enquiry options, or explore the new four-bedroom houseboat for larger groups below.
           </p>
         </motion.div>
 
@@ -153,7 +152,7 @@ export default function Rooms() {
           transition={{ delay: 1 }}
           className="text-center text-gray-500 text-sm mt-8"
         >
-          All houseboats available with Standard, Premium & Semi Luxury packages.
+          These three boat types offer Standard, Premium & Semi Luxury packages.
           18% GST applicable. Children (6-11): ₹1,000 extra. • Extra bed: ₹1,000.
         </motion.p>
       </div>

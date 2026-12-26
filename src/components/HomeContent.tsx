@@ -19,7 +19,7 @@ import FloatingButtons from "@/components/FloatingButtons";
 import AIChatbot from "@/components/AIChatbot";
 import HomeSEOContent from "@/components/HomeSEOContent";
 import GuestPhotosSection from "@/components/GuestPhotosSection";
-import WhyBookDirectComparison from "@/components/WhyBookDirectComparison";
+import FeaturedCruises from "@/components/FeaturedCruises";
 import SocialProofPopup from "@/components/SocialProofPopup";
 import StickyMobileBar from "@/components/StickyMobileBar";
 
@@ -34,7 +34,7 @@ export default function HomeContent() {
       <HomeSEOContent />
       <Gallery />
       <Rooms />
-      <WhyBookDirectComparison />
+      <FeaturedCruises />
       <Packages />
       <Experiences />
       <Amenities />
