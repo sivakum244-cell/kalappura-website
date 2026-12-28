@@ -283,6 +283,17 @@ okd          {post.updatedAt && post.publishedAt && post.updatedAt.getTime() - p
           </div>
         )}
 
+        {/(houseboat|boarding-point|alleppey-backwaters|karimeen-pearl-spot|how-many-days-in-alleppey)/.test(post.slug) && (
+          <aside className="my-8 rounded-xl bg-amber-50 p-5 text-gray-800">
+            <h2 className="font-display text-lg font-bold mb-2">Planning a private cruise in Alleppey?</h2>
+            <p>
+              {post.slug.includes("karimeen") ? "Ask which fish is available on your travel date. " : ""}
+              <Link className="underline" href="/overnight-houseboat">Check the overnight itinerary and meals</Link>
+              {" or "}<Link className="underline" href="/houseboat-prices#group-rates">compare houseboat rates for your group</Link>.
+            </p>
+          </aside>
+        )}
+
         {/* Related guides — internal linking + topical clustering */}
         {relatedPosts.length > 0 && (
           <div className="mt-10 pt-6 border-t border-gray-100">

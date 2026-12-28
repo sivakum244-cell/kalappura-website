@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: { absolute: "Overnight Houseboat in Alleppey | Kerala Backwater Stay" },
+  title: { absolute: "Alleppey Overnight Houseboat | 2 Days, 1 Night" },
   description:
     "Book an overnight houseboat stay in Alleppey. Check in at noon, cruise the backwaters, anchor overnight, check out at 9 AM. All meals & AC included.",
   keywords: [
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: "Overnight Houseboat Stay in Alleppey | Kalappura Houseboats",
-    description: "Stay overnight on a private houseboat in Alleppey. Backwater cruise, all meals, AC rooms. From ₹15,000/night.",
+    description: "Stay overnight on a private houseboat in Alleppey. Backwater cruise, all meals, AC rooms. From ₹15,000 per room per night plus GST.",
     url: "/overnight-houseboat",
     images: [{ url: "/images/gallery/sunset-1.jpg", width: 1200, height: 630, alt: "Overnight houseboat anchored on Alleppey backwaters at sunset" }],
   },
@@ -67,10 +67,10 @@ export default function OvernightHouseboatPage() {
             <span className="text-white">Overnight Houseboat</span>
           </nav>
           <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
-            Overnight Houseboat Stay in Alleppey
+            Overnight Houseboat in Alleppey (2 Days, 1 Night)
           </h1>
           <p className="text-lg text-blue-200 max-w-2xl mx-auto">
-            Experience the magic of spending a night on the Kerala backwaters. Cruise through canals during the day, anchor at sunset, and wake up to peaceful mornings.
+            Board at noon in Alleppey, cruise through the afternoon and sleep on the anchored boat. After breakfast, check out at 9 AM the next morning.
           </p>
         </div>
       </div>
