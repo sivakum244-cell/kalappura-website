@@ -110,7 +110,7 @@ export default async function BlogPage() {
             {posts.map((post) => (
               <article key={post.id} className="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition-shadow group">
                 {post.coverImage && (
-                  <Link href={`/blog/${post.slug}`}>
+                  <Link prefetch={false} href={`/blog/${post.slug}`}>
                     <div className="relative h-48 overflow-hidden">
                       <Image
                         src={post.coverImage}
@@ -133,7 +133,7 @@ export default async function BlogPage() {
                       </span>
                     )}
                   </div>
-                  <Link href={`/blog/${post.slug}`}>
+                  <Link prefetch={false} href={`/blog/${post.slug}`}>
                     <h2 className="font-display text-lg font-bold text-gray-900 mb-2 group-hover:text-gold-600 transition-colors line-clamp-2">
                       {post.title}
                     </h2>
@@ -141,8 +141,8 @@ export default async function BlogPage() {
                   {post.excerpt && (
                     <p className="text-sm text-gray-600 line-clamp-3 mb-4">{post.excerpt}</p>
                   )}
-                  <Link href={`/blog/${post.slug}`} className="text-sm font-medium text-gold-600 hover:text-gold-700 transition-colors">
-                    Read More →
+                  <Link prefetch={false} href={`/blog/${post.slug}`} className="text-sm font-medium text-gold-600 hover:text-gold-700 transition-colors">
+                    Read guide<span className="sr-only"> — {post.title}</span> →
                   </Link>
                 </div>
               </article>

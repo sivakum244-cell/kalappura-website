@@ -167,8 +167,7 @@ export default function RootLayout({
         image: `${baseUrl}/images/gallery/drone-1.jpg`,
         hasMap: "https://maps.google.com/?q=9.4981,76.3388",
         areaServed: [
-          { "@type": "City", name: "Alleppey" },
-          { "@type": "City", name: "Alappuzha" },
+          { "@type": "City", name: "Alappuzha", alternateName: "Alleppey" },
           { "@type": "State", name: "Kerala" },
         ],
         numberOfRooms: ROOMS.reduce((sum, r) => sum + r.bedrooms, 0),

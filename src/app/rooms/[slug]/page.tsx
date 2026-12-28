@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { ROOMS, SITE_URL, SITE_CONFIG, REVIEWS } from "@/lib/constants";
+import { ROOMS, SITE_URL } from "@/lib/constants";
 import RoomDetailContent from "@/components/RoomDetailContent";
 
 // Room-specific SEO data
 const roomSEO: Record<string, { title: string; description: string; keywords: string[] }> = {
   "standard-cabin-on-boat": {
-    title: "3 Bedroom Houseboat in Alleppey | Family & Group Houseboat",
+    title: "3 Bedroom Houseboat in Alleppey | Families & Groups",
     description:
       "Book a spacious 3 bedroom private houseboat in Alleppey for families and groups up to 9. AC rooms, all meals, backwater cruise. From ₹17,500/room/night.",
     keywords: [
@@ -17,7 +17,7 @@ const roomSEO: Record<string, { title: string; description: string; keywords: st
     ],
   },
   "double-twin-room-lake-view": {
-    title: "2 Bedroom Houseboat in Alleppey | Lake View Houseboat",
+    title: "2 Bedroom Houseboat in Alleppey | Families & Friends",
     description:
       "Book a 2 bedroom private houseboat with lake views in Alleppey for families and friends up to 6. AC rooms, all meals, cruise. From ₹16,500/room/night.",
     keywords: [
@@ -131,32 +131,13 @@ export default async function RoomDetailPage({ params }: Props) {
               priceCurrency: "INR",
               price: room.price,
               availability: "https://schema.org/InStock",
-              priceValidUntil: `${new Date().getFullYear() + 1}-12-31`,
+              seller: { "@id": `${baseUrl}/#business` },
             },
-            // Aggregate rating on a 5-point scale (consistent with the sitewide
-            // LodgingBusiness schema). SITE_CONFIG.rating is stored out of 10.
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: (Math.round((SITE_CONFIG.rating / 2) * 100) / 100).toString(),
-              bestRating: "5",
-              worstRating: "1",
-              ratingCount: SITE_CONFIG.reviewCount.toString(),
-              reviewCount: SITE_CONFIG.reviewCount.toString(),
-            },
-            // A sample of genuine guest reviews from REVIEWS (ratings scaled to 5).
-            review: REVIEWS.slice(0, 3).map((r) => ({
-              "@type": "Review",
-              author: { "@type": "Person", name: r.name },
-              datePublished: r.date,
-              reviewRating: {
-                "@type": "Rating",
-                ratingValue: (Math.round((r.rating / 2) * 100) / 100).toString(),
-                bestRating: "5",
-                worstRating: "1",
-              },
-              name: r.title,
-              reviewBody: r.text,
-            })),
+            additionalProperty: [
+              { "@type": "PropertyValue", name: "Bedrooms", value: room.bedrooms },
+              { "@type": "PropertyValue", name: "Maximum guests", value: room.maxGuests },
+              { "@type": "PropertyValue", name: "Location", value: "Alleppey, Kerala" },
+            ],
           },
           {
             "@type": "BreadcrumbList",

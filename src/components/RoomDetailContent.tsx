@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { trackEvent } from "@/components/GoogleAnalytics";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ROOMS } from "@/lib/constants";
@@ -105,76 +107,10 @@ export default function RoomDetailContent() {
     })),
   };
 
-  // JSON-LD structured data for this room
-  const roomJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${room.name} - Kalappura Houseboats`,
-    description: room.description,
-    image: room.images.map(
-      (img) => `${typeof window !== "undefined" ? window.location.origin : "https://alleppeyhouseboat.online"}${img}`
-    ),
-    brand: {
-      "@type": "Brand",
-      name: "Kalappura Houseboats & Tours",
-    },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "INR",
-      price: room.price,
-      priceValidUntil: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-      availability: "https://schema.org/InStock",
-      url: `https://alleppeyhouseboat.online/rooms/${room.slug}`,
-      seller: {
-        "@type": "Organization",
-        name: "Kalappura Houseboats & Tours",
-      },
-    },
-    additionalProperty: [
-      { "@type": "PropertyValue", name: "Bedrooms", value: room.bedrooms },
-      { "@type": "PropertyValue", name: "Max Guests", value: room.maxGuests },
-      { "@type": "PropertyValue", name: "Air Conditioning", value: "Yes" },
-      { "@type": "PropertyValue", name: "Meals Included", value: "All meals" },
-      { "@type": "PropertyValue", name: "Location", value: "Alleppey, Kerala" },
-    ],
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: "https://alleppeyhouseboat.online",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Houseboats",
-        item: "https://alleppeyhouseboat.online/alleppey-houseboats",
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: room.name,
-        item: `https://alleppeyhouseboat.online/rooms/${room.slug}`,
-      },
-    ],
-  };
-
+  // The server page supplies the product and breadcrumb data.
   return (
     <main id="main-content" className="min-h-screen bg-white">
       {/* Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(roomJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
@@ -202,6 +138,7 @@ export default function RoomDetailContent() {
           </nav>
           <motion.a
             href={`/booking?room=${room.id}`}
+            onClick={() => trackEvent("booking_click", { item_name: room.name })}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             className="px-6 py-2.5 gold-gradient text-white font-semibold rounded-xl shadow-gold text-sm"
@@ -231,7 +168,8 @@ export default function RoomDetailContent() {
                   transition={{ duration: 0.3 }}
                   className="absolute inset-0"
                 >
-                  <img
+                  <Image fill sizes="(max-width: 1023px) 100vw, (max-width: 1280px) 80vw, 1024px"
+                    priority={activeImage === 0}
                     src={room.images[activeImage]}
                     alt={getImageAlt(activeImage)}
                     className="w-full h-full object-cover"
@@ -256,7 +194,7 @@ export default function RoomDetailContent() {
                       : "border-transparent opacity-70 hover:opacity-100"
                   }`}
                 >
-                  <img
+                  <Image fill sizes="(max-width: 1023px) 96px, 240px"
                     src={img}
                     alt={`${room.name} photo ${i + 1}`}
                     className="w-full h-full object-cover"
@@ -281,7 +219,7 @@ export default function RoomDetailContent() {
                   {room.badge}
                 </span>
                 <h1 className="font-display text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-                  {room.name} — Alleppey Backwaters
+                  {room.name} in Alleppey
                 </h1>
                 <p className="text-gray-600 leading-relaxed">
                   {room.description}
@@ -342,6 +280,18 @@ export default function RoomDetailContent() {
                   ))}
                 </div>
               </div>
+
+              <section className="mb-8 rounded-xl bg-amber-50 p-5 text-gray-800">
+                <h2 className="font-display text-xl font-bold mb-2">Is this boat right for your trip?</h2>
+                {room.bedrooms === 1 ? (
+                  <p>For two adults sharing one room, ask for a private boat quote for your dates. Check which <Link className="underline" href="/honeymoon-houseboat-alleppey">honeymoon extras</Link> cost more before choosing a package.</p>
+                ) : room.bedrooms === 2 ? (
+                  <p>Two couples can each have a bedroom. For a family with children, confirm the bed layout and share the children’s ages. If three couples want separate rooms, compare the <Link className="underline" href="/rooms/standard-cabin-on-boat">three-bedroom boat</Link>.</p>
+                ) : (
+                  <p>Three bedrooms suit six adults sharing in pairs. For grandparents, parents and children travelling together, check bed arrangements and boarding access. Compare <Link className="underline" href="/group-booking">family and larger group options</Link> if you need another room.</p>
+                )}
+                <p className="mt-3"><Link href="/houseboat-prices#group-rates" className="underline">Compare room subtotals and taxes</Link> before requesting a full quote.</p>
+              </section>
 
               {/* Amenities */}
               <div className="mb-8">
@@ -572,6 +522,7 @@ export default function RoomDetailContent() {
                 {/* Book Button */}
                 <motion.a
                   href={`/booking?room=${room.id}`}
+                  onClick={() => trackEvent("booking_click", { item_name: room.name })}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="block w-full text-center py-4 gold-gradient text-white font-bold rounded-xl shadow-gold text-lg"
@@ -581,6 +532,7 @@ export default function RoomDetailContent() {
 
                 {/* WhatsApp */}
                 <a
+                  onClick={() => trackEvent("contact_click", { method: "whatsapp", item_name: room.name })}
                   href={`https://wa.me/919895053528?text=Hi! I'm interested in the ${room.name} for ${checkIn || "upcoming dates"}.`}
                   target="_blank"
                   rel="noopener noreferrer"

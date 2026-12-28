@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ROOMS } from "@/lib/constants";
 import prisma from "@/lib/prisma";
 
 // ============================================================================
@@ -59,22 +60,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.5,
     },
-    // Individual houseboat pages
-    {
-      url: `${baseUrl}/rooms/standard-cabin-on-boat`,
-      changeFrequency: "weekly",
+    // Keep the sitemap aligned with the public room catalogue.
+    ...ROOMS.map(({ slug }) => ({
+      url: `${baseUrl}/rooms/${slug}`,
+      changeFrequency: "weekly" as const,
       priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/rooms/double-twin-room-lake-view`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/rooms/suite-with-river-view`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
+    })),
     // SEO Landing Pages
     {
       url: `${baseUrl}/alleppey-houseboats`,
