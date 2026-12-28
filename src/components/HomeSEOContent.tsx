@@ -76,7 +76,17 @@ export default function HomeSEOContent() {
           </div>
 
           {/* Helpful, search-intent content — day cruise vs overnight, price, inclusions */}
-          <div className="grid md:grid-cols-3 gap-6 mt-10">
+          <div className="grid md:grid-cols-2 gap-6 mt-10">
+            <div>
+              <h3 className="font-display text-lg font-bold text-gray-900 mb-2">
+                Which houseboat suits a family of four?
+              </h3>
+              <p className="text-gray-700 leading-relaxed">
+                For four adults, start with a <Link className="underline" href="/rooms/double-twin-room-lake-view">two-bedroom houseboat in Alleppey</Link>.
+                If you’re travelling with children, share their ages and ask about extra beds before choosing your rooms.
+                Check the <Link className="underline" href="/houseboat-prices#group-rates">price for your group</Link> before booking.
+              </p>
+            </div>
             <div>
               <h3 className="font-display text-lg font-bold text-gray-900 mb-2">
                 Day Cruise or Overnight Stay?
