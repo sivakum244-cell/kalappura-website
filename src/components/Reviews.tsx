@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
-import { REVIEWS, SITE_CONFIG } from "@/lib/constants";
+import { SITE_URL, REVIEWS, SITE_CONFIG } from "@/lib/constants";
 
 export default function Reviews() {
   const ref = useRef(null);
@@ -19,10 +19,11 @@ export default function Reviews() {
   ];
 
   // Review + AggregateRating structured data (10-point scale) built from the
-  // real REVIEWS + SITE_CONFIG data. Enables star-rating rich results.
+  // real REVIEWS + SITE_CONFIG data. Use the same scale shown to guests.
   const reviewJsonLd = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
+    "@id": `${process.env.NEXT_PUBLIC_SITE_URL || SITE_URL}/#business`,
     name: SITE_CONFIG.name,
     aggregateRating: {
       "@type": "AggregateRating",
