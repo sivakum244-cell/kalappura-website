@@ -4,9 +4,9 @@ import LivePriceStrip from "@/components/LivePriceStrip";
 import ReviewsStrip from "@/components/ReviewsStrip";
 
 export const metadata: Metadata = {
-  title: { absolute: "Alleppey Houseboat Price 2026 | Rates Per Night" },
+  title: { absolute: "Alleppey Houseboat Prices | Room Rates & Group Costs" },
   description:
-    "Alleppey houseboat prices from ₹15,000/room/night — 1, 2 & 3 bedroom rates with all meals, AC & cruise included. Transparent pricing, no hidden charges.",
+    "Compare overnight rates for 1, 2 and 3-bedroom houseboats in Alleppey. Check meals, AC, GST and extra guest charges before requesting a quote.",
   keywords: [
     "Alleppey houseboat price",
     "Alleppey houseboat rates",
@@ -86,6 +86,13 @@ export default function HouseboatPricesPage() {
         <h2 className="font-display text-2xl font-bold text-gray-900 mb-8 text-center">
           Houseboat Rates by Boat Type & Package
         </h2>
+
+        <div id="group-rates" className="mb-8 scroll-mt-24 rounded-xl bg-amber-50 p-5 text-gray-800">
+          <h3 className="font-display text-xl font-bold mb-2">How much for 2, 4 or 6 adults?</h3>
+          <p>For two adults sharing each room, compare one bedroom for two guests, two bedrooms for four, or three bedrooms for six. The table shows the nightly rate for each room.</p>
+          <p className="mt-3">For example, two Standard rooms at ₹15,000 each come to ₹30,000 before tax. This is the room subtotal. Ask for a single quote showing any boat charge, weekend adjustments, extra beds and 18% GST for your dates.</p>
+          <p className="mt-3"><Link className="underline font-semibold" href="/overnight-houseboat">See the overnight itinerary</Link> or <Link className="underline font-semibold" href="/booking">request a quote for your group</Link>.</p>
+        </div>
 
         {/* Pricing Grid */}
         <div className="overflow-x-auto">
