@@ -3,9 +3,9 @@ import HomeContent from "@/components/HomeContent";
 import { FAQS } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: { absolute: "Alleppey Houseboat Booking | Kalappura Houseboats" },
+  title: { absolute: "Alleppey Houseboat Booking & Prices | Kalappura" },
   description:
-    "Explore private houseboats in Alleppey, Kerala, including a new four-bedroom option. Ask about overnight stays and a proposed 6-day Kochi–Alleppey cruise.",
+    "Compare private houseboats in Alleppey for couples, families and groups. See room rates, meals and overnight cruise timings, then check dates with Kalappura.",
   keywords: [
     "Alleppey houseboat",
     "Alleppey houseboat booking",
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "Alleppey Houseboat Booking | Kalappura Houseboats",
+    title: "Alleppey Houseboat Booking & Prices | Kalappura",
     description:
-      "Explore private houseboats in Alleppey, including our new four-bedroom option and proposed 6-day Kochi–Alleppey cruise. Enquire directly.",
+      "Compare private houseboats in Alleppey for couples, families and groups. See room rates, meals and overnight cruise timings, then check dates with Kalappura.",
     url: "/",
     images: [
       {
