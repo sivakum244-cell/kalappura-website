@@ -25,7 +25,7 @@ import StickyMobileBar from "@/components/StickyMobileBar";
 
 export default function HomeContent() {
   return (
-    <main id="main-content" className="min-h-screen">
+    <main id="main-content" className="min-h-screen pb-24 md:pb-0">
       <Header />
       <Hero />
       <TrustBadges />

@@ -3,6 +3,7 @@ import "./globals.css";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import GoogleTagManager, { GoogleTagManagerNoScript } from "@/components/GoogleTagManager";
 import ConversionPixels from "@/components/ConversionPixels";
+import MarketingAttribution from "@/components/MarketingAttribution";
 import Providers from "@/components/Providers";
 import WebMcpTools from "@/components/WebMcpTools";
 import { SITE_URL, ROOMS, SITE_CONFIG } from "@/lib/constants";
@@ -71,9 +72,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: baseUrl,
-  },
+  // Each indexable page declares its own canonical; never inherit the home URL.
   // verification: {
   //   google: "REPLACE_WITH_YOUR_GOOGLE_SEARCH_CONSOLE_CODE",
   // },
@@ -102,14 +101,6 @@ export default function RootLayout({
         description: "Private luxury houseboats in Alleppey (Alappuzha), Kerala backwaters",
         publisher: { "@id": `${baseUrl}/#organization` },
         inLanguage: "en-IN",
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: `${baseUrl}/booking?room={search_term_string}`,
-          },
-          "query-input": "required name=search_term_string",
-        },
       },
       {
         "@type": "Organization",
@@ -222,8 +213,7 @@ export default function RootLayout({
       <head>
         {/* Fonts are self-hosted via next/font — no external font preconnects needed */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        {/* Preload hero image for faster LCP */}
-        <link rel="preload" as="image" href="/images/hero.jpg" fetchPriority="high" />
+        {/* Hero images are preloaded by each page's priority Next Image. */}
         {/* llms.txt reference for AI discoverability */}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         {/* Google Tag Manager - Head */}
@@ -246,6 +236,7 @@ export default function RootLayout({
         {/* Analytics & Conversion Tracking */}
         <GoogleAnalytics />
         <ConversionPixels />
+        <MarketingAttribution />
         <Providers>
           {children}
         </Providers>

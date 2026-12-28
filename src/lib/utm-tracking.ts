@@ -8,6 +8,7 @@
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"];
 const STORAGE_KEY = "kalappura_utm";
+const ATTRIBUTION_MS = 30 * 24 * 60 * 60 * 1000;
 
 interface UtmData {
   utm_source?: string;
@@ -35,7 +36,7 @@ export function captureUtmParams() {
   UTM_KEYS.forEach((key) => {
     const value = params.get(key);
     if (value) {
-      captured[key as keyof UtmData] = value;
+      captured[key as keyof UtmData] = value.slice(0, 200);
       hasUtm = true;
     }
   });
@@ -59,7 +60,14 @@ export function getUtmData(): UtmData {
   if (typeof window === "undefined") return {};
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : {};
+    if (!stored) return {};
+    const data = JSON.parse(stored) as UtmData;
+    const date = Date.parse(data.captured_at || "");
+    if (!Number.isFinite(date) || Date.now() - date > ATTRIBUTION_MS) {
+      localStorage.removeItem(STORAGE_KEY);
+      return {};
+    }
+    return data;
   } catch {
     return {};
   }

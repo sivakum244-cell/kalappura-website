@@ -7,7 +7,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: { absolute: "Alleppey Houseboat Booking Online | Kalappura" },
   description:
-    "Book your Alleppey houseboat online — 1, 2 & 3 bedroom AC boats, all meals included, 20% advance, instant confirmation and free cancellation.",
+    "Request a private Alleppey houseboat booking. Choose dates, guests and package; Kalappura confirms availability, total price and payment terms.",
   alternates: {
     canonical: "/booking",
   },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "Book a Houseboat in Alleppey | Kalappura Houseboats",
     description:
-      "Book private houseboats in Alleppey online. 1-3 bedroom AC boats, all meals, backwater cruise. Instant confirmation, best price guarantee.",
+      "Request a quote for private 1–3 bedroom houseboats in Alleppey. Our team confirms availability and booking terms.",
     url: "/booking",
     images: [
       {
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Book a Houseboat in Alleppey",
-    description: "Instant online booking for Alleppey houseboats. 20% advance, balance at property.",
+    description: "Start a houseboat booking enquiry for your travel dates and group size.",
   },
 };
 
@@ -72,6 +72,9 @@ export default function BookingPage() {
           <Link href="/honeymoon-houseboat-alleppey" className="text-gold-600 hover:underline">Honeymoon houseboat</Link>
           <Link href="/houseboat-cost-calculator" className="text-gold-600 hover:underline">Cost calculator</Link>
           <Link href="/faq" className="text-gold-600 hover:underline">Booking FAQ</Link>
+          <Link href="/four-bedroom-houseboat" className="text-gold-600 hover:underline">Four-bedroom group enquiries</Link>
+          <Link href="/kochi-to-alleppey-cruise" className="text-gold-600 hover:underline">Extended cruise enquiries</Link>
+          <Link href="/international-travellers" className="text-gold-600 hover:underline">International traveller guide</Link>
           <Link href="/contact" className="text-gold-600 hover:underline">Contact us</Link>
           <Link href="/" className="text-gold-600 hover:underline">Home</Link>
         </div>

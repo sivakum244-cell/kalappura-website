@@ -9,7 +9,8 @@ import { formatPrice } from "@/lib/utils";
 import { getNightlyRate, isWeekendDate } from "@/lib/pricing";
 import AvailabilityBadge, { useAvailability, isDateBlocked } from "@/components/AvailabilityBadge";
 import { captureUtmParams, getUtmData, getSourceLabel } from "@/lib/utm-tracking";
-import { trackConversion, trackInitiateCheckout, trackLead } from "@/components/ConversionPixels";
+import { trackConversion, trackEnquirySubmitted } from "@/components/ConversionPixels";
+import { trackEvent } from "@/components/GoogleAnalytics";
 import { startRazorpayCheckout } from "@/lib/razorpay-checkout";
 
 function BookingContent() {
@@ -30,10 +31,10 @@ function BookingContent() {
     return { maxAdults: bedrooms * 2, maxChildren: bedrooms * 3, maxExtraBed: 1 };
   }
 
-  // Capture marketing attribution (UTM) params + fire begin-checkout tracking
+  // Capture marketing attribution and distinguish a form view from checkout
   useEffect(() => {
     captureUtmParams();
-    trackInitiateCheckout(selectedRoom.name);
+    trackEvent("booking_form_view", { item_name: selectedRoom.name });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -181,8 +182,8 @@ function BookingContent() {
         const emailAdvance = Math.round(emailTotal * 0.2);
         const emailBalance = emailTotal - emailAdvance;
 
-        // Fire conversion tracking (Google Ads + Facebook + GA4)
-        trackConversion(result.bookingId, emailTotal, emailRoom.name);
+        // A saved booking request is a lead, not a paid purchase.
+        trackEnquirySubmitted(emailRoom.name);
 
         // Send email in background (don't wait for it)
         fetch("/api/send-booking-email", {
@@ -236,9 +237,7 @@ function BookingContent() {
             `${formData.extraBed ? `, ${formData.extraBed} extra bed(s)` : ""}%0A` +
             `*Estimated Total:* ${formatPrice(emailTotal)} (incl. GST)%0A%0A` +
             `Please confirm availability and payment details.`;
-          // Measure the WhatsApp booking handoff as a lead — this is the actual
-          // booking mechanism in WhatsApp mode, so it's the key action to track.
-          trackLead("whatsapp_booking");
+          // The successful API response already recorded the submitted enquiry.
           // Booking enquiries route to this WhatsApp number during WhatsApp booking mode.
           const waNumber = "918590957146";
           window.location.href = `https://wa.me/${waNumber}?text=${waMsg}`;
@@ -278,7 +277,7 @@ function BookingContent() {
               phone: formData.mobile,
               description: `${currentRoom.name} — ${formData.paymentPreference === "pay-at-property" ? "20% advance" : "full payment"}`,
               onSuccess: () => {
-                trackConversion(result.bookingId, emailTotal, currentRoom.name);
+                trackConversion(result.bookingId, payAmount, currentRoom.name);
                 router.push(`/booking/success?id=${result.bookingId}`);
               },
               onFailure: (msg) => setError(msg),

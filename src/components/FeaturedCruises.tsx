@@ -22,6 +22,7 @@ export default function FeaturedCruises() {
             <Link href="/kochi-to-alleppey-cruise" className="self-start rounded-xl bg-white px-5 py-3 text-sm font-semibold text-gray-900 hover:bg-gold-50">Explore the extended cruise</Link>
           </article>
         </div>
+        <p className="mt-6 text-center text-sm text-gray-600">Visiting Kerala from overseas? <Link href="/international-travellers" className="font-semibold text-emerald-700 underline underline-offset-4">Read our international traveller planning guide</Link>.</p>
       </div>
     </section>
   );
