@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { trackEvent } from "@/components/GoogleAnalytics";
 
 // ============================================================================
 // CONVERSION TRACKING PIXELS
@@ -135,16 +136,21 @@ export function trackInitiateCheckout(roomType: string) {
 }
 
 /**
- * Track lead/contact actions (WhatsApp, phone, enquiry)
+ * Legacy contact CTA callers: a click is intent, not a submitted lead.
  */
 export function trackLead(method: string) {
+  trackEvent("contact_click", { method });
+}
+
+/**
+ * Only fire when the booking API confirms a saved enquiry.
+ * Do not send guest details, booking IDs or the quoted value.
+ */
+export function trackEnquirySubmitted(roomType: string) {
   if (typeof window === "undefined") return;
   const w = window as WindowWithTracking;
-
-  if (w.gtag) {
-    w.gtag("event", "generate_lead", { method });
-  }
+  trackEvent("generate_lead", { method: "booking_form", item_name: roomType });
   if (w.fbq) {
-    w.fbq("track", "Lead", { content_name: method });
+    w.fbq("track", "Lead", { content_name: "Houseboat enquiry" });
   }
 }

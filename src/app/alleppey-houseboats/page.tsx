@@ -6,7 +6,7 @@ import { formatPrice } from "@/lib/utils";
 export const metadata: Metadata = {
   title: { absolute: "Alleppey Houseboats | Private Boat House in Alappuzha" },
   description:
-    "Explore and book private houseboats in Alleppey (Alappuzha), Kerala. 1, 2 & 3 bedroom AC boats with all meals, backwater cruise and onboard chef.",
+    "Compare private 1–3 bedroom houseboats in Alappuzha, Kerala, and enquire about our new four-bedroom boat. Explore overnight packages and group cruises.",
   keywords: [
     "Alleppey houseboat",
     "Alleppey houseboats",
@@ -109,6 +109,14 @@ export default function AlleppeyHouseboatsPage() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 pb-12">
+        <div className="rounded-2xl border border-emerald-100 bg-emerald-50 p-6 md:p-8">
+          <h2 className="font-display text-2xl font-bold text-gray-900">Need a larger boat or a longer trip?</h2>
+          <p className="mt-3 text-gray-700">Explore our new four-bedroom houseboat or ask about a proposed five-night cruise from Kochi to Alleppey. Our team confirms dates, capacity and a tailored quote.</p>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-emerald-800"><Link href="/four-bedroom-houseboat" className="underline underline-offset-4">Four-bedroom houseboat</Link><Link href="/kochi-to-alleppey-cruise" className="underline underline-offset-4">Multi-day cruise</Link><Link href="/international-travellers" className="underline underline-offset-4">Planning from overseas</Link></div>
+        </div>
+      </section>
+
       {/* SEO Content */}
       <section className="bg-sand-50 py-16 px-4">
         <div className="max-w-4xl mx-auto prose prose-gray">
@@ -125,7 +133,7 @@ export default function AlleppeyHouseboatsPage() {
             <li>All meals included — authentic Kerala cuisine prepared fresh onboard</li>
             <li>AC bedrooms with private bathrooms</li>
             <li>Cruise routes through both lake and village canals</li>
-            <li>Direct booking with best price guarantee</li>
+            <li>Direct enquiries and tailored quotes from the Kalappura team</li>
             <li>Free cancellation up to 7 days before check-in</li>
           </ul>
 

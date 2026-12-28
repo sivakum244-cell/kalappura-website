@@ -41,8 +41,16 @@ export default function GoogleAnalytics() {
 // ============================================================================
 
 export function trackEvent(eventName: string, params?: Record<string, unknown>) {
-  if (typeof window !== "undefined" && (window as unknown as Record<string, unknown>).gtag) {
-    (window as unknown as { gtag: (...args: unknown[]) => void }).gtag("event", eventName, params);
+  if (typeof window === "undefined") return;
+  const trackingWindow = window as Window & {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  };
+  if (typeof trackingWindow.gtag === "function") {
+    trackingWindow.gtag("event", eventName, params);
+  } else if (process.env.NEXT_PUBLIC_GTM_ID && process.env.NEXT_PUBLIC_GTM_ID !== "GTM-XXXXXXX") {
+    // GTM-only installations can map this dataLayer event to their GA4 tag.
+    (trackingWindow.dataLayer ??= []).push({ ...params, event: eventName });
   }
 }
 

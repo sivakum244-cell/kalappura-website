@@ -12,6 +12,7 @@ export default function Footer() {
     { name: "Luxury Houseboats", href: "/luxury-houseboats" },
     { name: "Overnight Houseboat", href: "/overnight-houseboat" },
     { name: "How to Reach", href: "/how-to-reach" },
+    { name: "International Traveller Guide", href: "/international-travellers" },
     { name: "Guest Photos", href: "/guest-photos" },
     { name: "Group Booking", href: "/group-booking" },
     { name: "Four-Bedroom Houseboat", href: "/four-bedroom-houseboat" },

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  const lastUpdated = "August 2026";
+  const lastUpdated = "December 2026";
 
   return (
     <main id="main-content" className="min-h-screen bg-white">
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
 
           <h2 className="font-display text-xl font-bold text-gray-900">Cookies & Analytics</h2>
           <p>
-            Our website uses cookies and analytics tools (such as Google Analytics) to understand how visitors use the site.
+            Our website uses cookies and analytics tools (such as Google Analytics) to understand how visitors use the site. Campaign tags may be stored in your browser for up to 30 days to help attribute a booking enquiry. We distinguish clicks on contact links from successful booking enquiries.
             You can disable cookies in your browser settings, though some features may not work as intended.
           </p>
 

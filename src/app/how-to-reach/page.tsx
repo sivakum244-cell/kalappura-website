@@ -195,6 +195,9 @@ export default function HowToReachPage() {
           <Link href="/alleppey-houseboats" className="px-6 py-2.5 border-2 border-gray-200 text-gray-700 font-medium rounded-xl hover:border-gold-400 text-sm transition-colors">
             View Houseboats
           </Link>
+          <Link href="/international-travellers" className="px-6 py-2.5 border-2 border-gray-200 text-gray-700 font-medium rounded-xl hover:border-gold-400 text-sm transition-colors">
+            International Traveller Guide
+          </Link>
         </div>
       </section>
     </main>
