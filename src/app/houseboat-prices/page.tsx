@@ -4,9 +4,9 @@ import LivePriceStrip from "@/components/LivePriceStrip";
 import ReviewsStrip from "@/components/ReviewsStrip";
 
 export const metadata: Metadata = {
-  title: { absolute: "Alleppey Houseboat Prices | Room Rates & Group Costs" },
+  title: { absolute: "Alleppey Houseboat Prices | Alappuzha Rates for 2, 4 & 6" },
   description:
-    "Compare overnight rates for 1, 2 and 3-bedroom houseboats in Alleppey. Check meals, AC, GST and extra guest charges before requesting a quote.",
+    "Compare Alleppey houseboat prices for two, four or six adults. See room rates, GST examples and what to confirm for a full private boat quote.",
   keywords: [
     "Alleppey houseboat price",
     "Alleppey houseboat rates",
@@ -76,7 +76,7 @@ export default function HouseboatPricesPage() {
             An Alleppey houseboat costs ₹15,000 to ₹24,000 per room per night, including all meals, an AC bedroom and the backwater cruise (plus 18% GST).
           </p>
           <p className="text-base text-amber-200 max-w-2xl mx-auto">
-            Transparent pricing for all our houseboats. All rates are per room per night and include meals, cruise, and crew.
+            Comparing boat house prices in Alappuzha? Check whether each quote covers a single room or your whole group.
           </p>
         </div>
       </div>
@@ -111,6 +111,10 @@ export default function HouseboatPricesPage() {
           <p className="mt-3"><Link className="underline font-semibold" href="/overnight-houseboat">See the overnight itinerary</Link> or <Link className="underline font-semibold" href="/booking">request a quote for your group</Link>.</p>
         </div>
 
+        <p className="mb-6 text-gray-700">
+          <Link href="/houseboat-cost-calculator" className="font-semibold underline">Estimate your trip cost</Link> for your dates, or
+          {" "}<Link href="/blog/houseboat-quote-comparison-worksheet" className="underline">compare two houseboat quotes</Link> using the same guest count and meals.
+        </p>
         {/* Pricing Grid */}
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">

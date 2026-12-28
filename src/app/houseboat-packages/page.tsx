@@ -3,9 +3,9 @@ import Link from "next/link";
 import ReviewsStrip from "@/components/ReviewsStrip";
 
 export const metadata: Metadata = {
-  title: { absolute: "Alleppey Houseboat Packages | Standard, Premium & Luxury" },
+  title: { absolute: "Alleppey Houseboat Packages | 2 Days, 1 Night in Kerala" },
   description:
-    "Compare Alleppey houseboat packages — Standard (₹15,000), Premium (₹19,000) & Semi Luxury (₹24,000) per room/night. All meals, AC & cruise included.",
+    "Compare Standard, Premium and Semi Luxury houseboat packages in Alleppey by meals, AC hours and room price. Plan your two-day Kerala backwater cruise.",
   keywords: [
     "Alleppey houseboat packages",
     "houseboat package Alleppey",
@@ -102,11 +102,19 @@ export default function HouseboatPackagesPage() {
             Alleppey Houseboat Packages
           </h1>
           <p className="text-lg text-emerald-200 max-w-2xl mx-auto">
-            Three packages to suit every budget. All include overnight stay, meals, backwater cruise, and onboard crew.
+            Each Kerala houseboat package includes a backwater cruise, meals and an overnight stay. Compare the cabin AC hours and menu for each option.
           </p>
         </div>
       </div>
 
+      <section className="max-w-3xl mx-auto px-4 pt-10">
+        <h2 className="font-display text-2xl font-bold mb-3">What does a two-day houseboat package include?</h2>
+        <p className="leading-relaxed text-gray-700">
+          Board around noon for lunch and the afternoon cruise. After tea, dinner and a night at anchor, have breakfast before the usual 9 AM checkout.
+          {" "}<Link href="/overnight-houseboat" className="underline">View the two-day, one-night itinerary</Link> or
+          {" "}<Link href="/houseboat-prices#group-rates" className="underline">check room costs for your group</Link>.
+        </p>
+      </section>
       {/* Package Comparison */}
       <section className="max-w-6xl mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

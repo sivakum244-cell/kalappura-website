@@ -5,9 +5,9 @@ import { SITE_URL } from "@/lib/constants";
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
 
 export const metadata: Metadata = {
-  title: { absolute: "Alleppey Backwaters Guide | Kerala Backwaters Explained" },
+  title: { absolute: "Alleppey Backwaters, Kerala | Lake and Canal Cruise Guide" },
   description:
-    "A complete guide to the Alleppey backwaters — the lakes and canals you'll cruise (Vembanad, Punnamada, Kuttanad), wildlife, and when to visit.",
+    "Explore the Alleppey backwaters by houseboat or canoe. Compare Vembanad Lake views with Kuttanad’s paddy fields and plan a day cruise or overnight stay.",
   keywords: [
     "Alleppey backwaters",
     "Kerala backwaters",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/alleppey-backwaters" },
   openGraph: {
     type: "website",
-    title: "Alleppey Backwaters Guide | Kerala Backwaters Explained",
+    title: "Alleppey Backwaters, Kerala | Lake and Canal Cruise Guide",
     description:
       "What the Alleppey backwaters are, the lakes and canals you'll cruise, wildlife, best time to visit, and how to experience them.",
     url: "/alleppey-backwaters",
@@ -120,11 +120,17 @@ export default function AlleppeyBackwatersPage() {
           lush, dramatic and the best value. Our <Link href="/blog/best-time-alleppey-houseboat" className="text-gold-600 hover:underline">month-by-month guide</Link> breaks it down.
         </p>
 
-        <h2 className="font-display text-2xl font-bold text-gray-900 mb-4">How to Experience the Backwaters</h2>
+        <h2 className="font-display text-2xl font-bold text-gray-900 mb-4">Which Alleppey backwaters trip suits your day?</h2>
         <p className="text-gray-600 leading-relaxed mb-6">
           The classic way is an overnight <Link href="/alleppey-houseboats" className="text-gold-600 hover:underline">Alleppey houseboat</Link> cruise —
           drifting slowly through the lakes and canals with fresh Kerala meals served onboard. For the narrowest village
           canals, a small canoe tour goes deeper. Read the complete <Link href="/blog/kerala-houseboat-guide" className="text-gold-600 hover:underline">Kerala Houseboat Guide</Link> to plan your trip.
+        </p>
+
+        <p className="text-gray-700 leading-relaxed">
+          Returning to town this afternoon? Check the <Link className="underline" href="/day-cruise-houseboat-alleppey">day cruise return time</Link> before planning your train.
+          {" "}For open views, ask how long the boat spends on <Link className="underline" href="/vembanad-lake-houseboat">Vembanad Lake</Link>.
+          {" "}For a closer look at village waterways, see how to <Link className="underline" href="/blog/houseboat-and-canoe-same-day-alleppey">combine a canoe ride with your houseboat</Link>.
         </p>
 
         {/* CTA */}

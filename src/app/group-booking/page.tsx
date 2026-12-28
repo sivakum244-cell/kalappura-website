@@ -106,7 +106,7 @@ export default function GroupBookingPage() {
       {/* Intro */}
       <section className="max-w-4xl mx-auto px-4 py-14">
         <h2 className="font-display text-2xl font-bold text-gray-900 mb-4">
-          How many bedrooms does your family need?
+          Which houseboat is best for a family in Alleppey?
         </h2>
         <p className="text-gray-600 leading-relaxed mb-6">
           A houseboat is one of the easiest ways to keep a group together in Alleppey. Instead of
@@ -115,7 +115,7 @@ export default function GroupBookingPage() {
           no one gets left behind.
         </p>
 
-        <p className="mb-6 text-gray-700">Allow one bedroom for each pair of adults who want to share. For four adults and two children, compare the cost of extra beds with a third room. Ask about steps at the jetty and cabin access if anyone needs help boarding. See <Link href="/houseboat-prices#group-rates" className="underline">room costs for four and six adults</Link>.</p>
+        <p className="mb-6 text-gray-700">Allow one bedroom for each pair of adults who want to share. For four adults and two children, compare the cost of extra beds with a third room. Ask about steps at the jetty and cabin access if anyone needs help boarding. For an odd number of guests, compare <Link href="/blog/alleppey-houseboat-five-guests" className="underline">two or three rooms for five people</Link>. See <Link href="/houseboat-prices#group-rates" className="underline">room costs for four and six adults</Link>.</p>
         <p className="mb-6 rounded-xl border border-gold-200 bg-gold-50 p-4 text-gray-700">Planning for a larger group? <Link href="/four-bedroom-houseboat" className="font-semibold text-gold-700 hover:underline">Explore our new four-bedroom houseboat</Link> and request a tailored quote. Capacity and availability will be confirmed by our team.</p>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="p-5 bg-gray-50 rounded-2xl">

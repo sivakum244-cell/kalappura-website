@@ -29,9 +29,9 @@ const roomSEO: Record<string, { title: string; description: string; keywords: st
     ],
   },
   "suite-with-river-view": {
-    title: "1 Bedroom Houseboat in Alleppey | Honeymoon & Couples",
+    title: "Single Bedroom Houseboat in Alleppey | Private Stay for Two",
     description:
-      "Book an intimate 1 bedroom private houseboat in Alleppey for couples and honeymooners. Privacy, river views, AC, all meals, cruise. From ₹17,500/night.",
+      "Explore a private one-bedroom houseboat in Alleppey for couples. See river views, cabin photos, meals and overnight booking options for two.",
     keywords: [
       "1 bedroom houseboat Alleppey",
       "honeymoon houseboat Alleppey",

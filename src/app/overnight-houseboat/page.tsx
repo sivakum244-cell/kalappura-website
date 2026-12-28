@@ -78,8 +78,13 @@ export default function OvernightHouseboatPage() {
       {/* How it Works - Timeline */}
       <section className="max-w-4xl mx-auto px-4 py-16">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-10 text-center">
-          How the Overnight Stay Works
+          Your overnight houseboat stay in Alleppey
         </h2>
+        <p className="mb-8 text-gray-700 leading-relaxed">
+          A two-day, one-night package spans about 21 hours on board. The boat anchors for the evening.
+          {" "}<Link href="/blog/alleppey-houseboat-working-hours-cruise-time" className="underline">See how much time you spend cruising</Link>
+          {" "}and <Link href="/houseboat-packages" className="underline">compare meals and AC hours</Link> before choosing a package.
+        </p>
         <div className="space-y-6">
           {[
             { time: "12:00 PM", title: "Check-in & Welcome", desc: "Board your private houseboat at our dock in Alleppey. You are welcomed with drinks and the boat departs immediately for the backwater cruise." },

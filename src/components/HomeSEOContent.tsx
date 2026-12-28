@@ -17,7 +17,7 @@ export default function HomeSEOContent() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="section-title text-center mb-8">
-            Houseboat Holidays in Alleppey, Kerala
+            Alleppey Houseboat Guide
           </h2>
           <div className="prose prose-gray max-w-none text-gray-600 leading-relaxed space-y-4">
             {/* Answer block — concise, factual summary for search engines & AI
@@ -27,7 +27,7 @@ export default function HomeSEOContent() {
               from Alleppey. You board around noon, cruise Vembanad Lake and the
               Kainakari canals, anchor at 5 PM and check out at 9 AM. Standard rates
               start at ₹15,000 per room per night plus 18% GST, with lunch, evening
-              tea, dinner and breakfast included. Air conditioning runs from 8:30 PM
+              tea, dinner and breakfast included. Standard bedroom AC runs from 8:30 PM
               to 6:30 AM. Pay a 20% advance; the balance is due on arrival.
             </p>
             <p>
@@ -133,7 +133,11 @@ export default function HomeSEOContent() {
           {/* Quick Links Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-10">
             {[
-              { label: "Alleppey Houseboats", href: "/alleppey-houseboats" },
+              { label: "Houseboats in Alleppey", href: "/alleppey-houseboats" },
+              { label: "Alleppey Backwaters", href: "/alleppey-backwaters" },
+              { label: "Family Boats", href: "/group-booking" },
+              { label: "Honeymoon Packages", href: "/honeymoon-houseboat-alleppey" },
+              { label: "Boarding Point", href: "/how-to-reach" },
               { label: "Houseboat Packages", href: "/houseboat-packages" },
               { label: "Houseboat Prices", href: "/houseboat-prices" },
               { label: "Book a Houseboat", href: "/booking" },

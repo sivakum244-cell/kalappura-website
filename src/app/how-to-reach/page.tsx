@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: { absolute: "How to Reach Alleppey Houseboat | Airport & Train" },
+  title: { absolute: "Alleppey Houseboat Starting Point | Station to Dock" },
   description:
-    "How to reach Kalappura Houseboats in Alleppey, Kerala — directions from Cochin Airport (85 km), Alleppey Railway Station (2.5 km) and by road.",
+    "Kalappura’s dock is about 2.5 km from Alappuzha railway station. Find the boarding address, driving directions and transfer options from Kochi airport.",
   keywords: [
     "how to reach Alleppey houseboat",
     "Cochin airport to Alleppey houseboat",
@@ -105,10 +105,10 @@ export default function HowToReachPage() {
             <span className="text-white">How to Reach</span>
           </nav>
           <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
-            How to Reach Our Alleppey Houseboat
+            Alleppey Houseboat Starting Point and Directions
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-            Getting to Kalappura Houseboats in Alleppey (Alappuzha), Kerala is easy by air, train, or road. Here are complete directions.
+            From Alleppey railway station to Kalappura’s houseboat dock, the distance is about 2.5 km. Confirm the meeting point for your sailing before you leave the station.
           </p>
         </div>
       </div>
@@ -139,7 +139,10 @@ export default function HowToReachPage() {
       {/* Address & Map */}
       <section className="bg-sand-50 py-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="font-display text-2xl font-bold text-gray-900 mb-6 text-center">Our Dock Address</h2>
+          <h2 className="font-display text-2xl font-bold text-gray-900 mb-6 text-center">Where do I board my houseboat in Alleppey?</h2>
+          <p className="mb-5 text-gray-700 text-center">Show your driver the road entrance sent by the crew. Different operators use different jetties.
+            {" "}<Link className="underline" href="/blog/alappuzha-station-to-houseboat-jetty">Plan your station pickup</Link> or <Link className="underline" href="/blog/self-drive-parking-alleppey-houseboat">check overnight parking</Link>.
+          </p>
           <div className="bg-white rounded-2xl p-6 border border-gray-100 text-center">
             <p className="text-gray-700 leading-relaxed mb-4">
               Mullackal Ward, Iron Bridge P.O<br />
