@@ -5,9 +5,9 @@ import { SITE_URL } from "@/lib/constants";
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
 
 export const metadata: Metadata = {
-  title: { absolute: "Honeymoon Houseboat in Alleppey | Romantic Kerala Cruise" },
+  title: { absolute: "Alleppey Honeymoon Houseboat | Private Stay for Two" },
   description:
-    "Book a honeymoon houseboat in Alleppey, Kerala. Private boat, candlelight dinner, flower decoration, sunset cruise and all meals for couples.",
+    "Plan a private Alleppey houseboat stay for two. Compare one-bedroom rates, overnight timings and optional honeymoon decorations with Kalappura.",
   keywords: [
     "honeymoon houseboat alleppey",
     "honeymoon houseboat in kerala",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/honeymoon-houseboat-alleppey" },
   openGraph: {
     type: "website",
-    title: "Honeymoon Houseboat in Alleppey | Romantic Kerala Cruise",
+    title: "Alleppey Honeymoon Houseboat | Private Stay for Two",
     description:
       "A romantic private houseboat honeymoon on the Alleppey backwaters — candlelight dinner, flower decoration, sunset cruise and all meals.",
     url: "/honeymoon-houseboat-alleppey",
@@ -100,13 +100,18 @@ export default function HoneymoonHouseboatPage() {
           and completely yours.
         </p>
 
-        <h2 className="font-display text-2xl font-bold text-gray-900 mb-4">The Perfect Boat for Couples</h2>
+        <h2 className="font-display text-2xl font-bold text-gray-900 mb-4">A private one-bedroom houseboat for two</h2>
         <p className="text-gray-600 leading-relaxed mb-6">
           For honeymoons, the <Link href="/rooms/suite-with-river-view" className="text-gold-600 hover:underline">1 bedroom private houseboat</Link> is
           ideal — a private bedroom, private deck, and private dining, with panoramic river and lake views. For a more
           upscale experience, explore our <Link href="/luxury-houseboats" className="text-gold-600 hover:underline">luxury houseboats</Link>.
         </p>
 
+        <p className="text-gray-700 mb-6">
+          For a one-night stay, check the <Link className="underline" href="/houseboat-prices#group-rates">room subtotal for two adults</Link> and
+          {" "}<Link className="underline" href="/overnight-houseboat">boarding and checkout times</Link>.
+          If you’re planning a surprise, ask for the cost of flowers, a cake or a special dinner separately before paying an advance.
+        </p>
         <h2 className="font-display text-2xl font-bold text-gray-900 mb-4">Romantic Add-Ons You Can Request</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
           {[

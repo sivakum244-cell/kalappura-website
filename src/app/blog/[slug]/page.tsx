@@ -7,6 +7,47 @@ import { SITE_URL } from "@/lib/constants";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
 
+// Curated reading paths. Only published recommendations are displayed.
+const readingPaths: Record<string, string[]> = {
+  "alleppey-backwaters-explained": [
+    "alleppey-backwater-wildlife-birdwatching",
+    "kumarakom-bird-sanctuary-guide",
+    "vembanad-houseboat-rules-pollution-waste",
+  ],
+  "how-many-days-in-alleppey": [
+    "alleppey-beach-and-old-pier-guide",
+    "alleppey-houseboat-2-night-itinerary",
+    "kerala-snake-boat-race-calendar",
+  ],
+  "alleppey-houseboat-first-time-guide": [
+    "alleppey-boat-house-complete-guide",
+    "alleppey-houseboat-ac-timing-explained",
+    "alleppey-houseboat-things-to-avoid-mistakes",
+  ],
+  "alleppey-houseboat-weekend-getaway-cities": [
+    "alleppey-houseboat-from-hyderabad",
+    "alleppey-houseboat-from-pune",
+    "alleppey-houseboat-from-trivandrum",
+  ],
+  "alleppey-houseboat-three-generation-family": [
+    "family-group-houseboat-alleppey-backwater-escape",
+    "alleppey-houseboat-nri-homecoming-guide",
+    "alleppey-houseboat-gift-voucher-guide",
+  ],
+  "karimeen-pearl-spot-fish-kerala": [
+    "kerala-breakfast-guide-houseboat-mornings",
+    "kerala-sadya-banana-leaf-feast-guide",
+  ],
+  "best-houseboat-alleppey-first-timers": [
+    "alleppey-houseboat-airbnb-vs-direct",
+    "alleppey-houseboat-solo-female-traveller",
+    "alleppey-houseboat-long-weekend-trip",
+  ],
+  "alleppey-honeymoon-houseboat-guide": [
+    "alleppey-houseboat-pre-wedding-photoshoot",
+  ],
+};
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -99,17 +140,30 @@ export default async function BlogPostPage({ params }: Props) {
     notFound();
   }
 
-  // Related guides: up to 3 other published posts in the same category (fall back
-  // to any recent posts if the category is thin). Strengthens internal linking
-  // and topical clustering for both readers and AI/search engines.
   let relatedPosts: { slug: string; title: string; category: string }[] = [];
   try {
-    relatedPosts = await prisma.blogPost.findMany({
-      where: { published: true, category: post.category, slug: { not: post.slug } },
-      select: { slug: true, title: true, category: true },
-      orderBy: { publishedAt: "desc" },
-      take: 3,
-    });
+    const picks = readingPaths[post.slug] ?? [];
+    const select = { slug: true, title: true, category: true } as const;
+    if (picks.length) {
+      relatedPosts = await prisma.blogPost.findMany({
+        where: { published: true, slug: { in: picks } },
+        select,
+        take: 3,
+        orderBy: { publishedAt: "desc" },
+      });
+    }
+    if (relatedPosts.length < 3) {
+      const sameCategory = await prisma.blogPost.findMany({
+        where: {
+          published: true, category: post.category,
+          slug: { notIn: [post.slug, ...relatedPosts.map((p) => p.slug)] },
+        },
+        select,
+        orderBy: { publishedAt: "desc" },
+        take: 3 - relatedPosts.length,
+      });
+      relatedPosts.push(...sameCategory);
+    }
     if (relatedPosts.length < 3) {
       const fillers = await prisma.blogPost.findMany({
         where: {
@@ -287,6 +341,11 @@ okd          {post.updatedAt && post.publishedAt && post.updatedAt.getTime() - p
           <aside className="my-8 rounded-xl bg-amber-50 p-5 text-gray-800">
             <h2 className="font-display text-lg font-bold mb-2">Planning a private cruise in Alleppey?</h2>
             <p>
+              {/family|group|generation|2-bedroom/.test(post.slug) ? (
+                <><Link className="underline" href="/group-booking">Choose a boat for your family</Link>.{" "}</>
+              ) : /honeymoon|couple|wedding/.test(post.slug) ? (
+                <><Link className="underline" href="/honeymoon-houseboat-alleppey">Plan a private stay for two</Link>.{" "}</>
+              ) : null}
               {post.slug.includes("karimeen") ? "Ask which fish is available on your travel date. " : ""}
               <Link className="underline" href="/overnight-houseboat">Check the overnight itinerary and meals</Link>
               {" or "}<Link className="underline" href="/houseboat-prices#group-rates">compare houseboat rates for your group</Link>.

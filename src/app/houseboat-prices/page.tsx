@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const PRICING_FAQS = [
   { q: "How much does a houseboat in Alleppey cost?", a: "Houseboat rates at Kalappura start from ₹15,000 per room per night for the Standard package. This includes all meals, AC bedroom, and a backwater cruise. Premium costs ₹19,000 and Semi Luxury costs ₹24,000 per room/night." },
   { q: "Is the price per person or per room?", a: "All our prices are per room per night, not per person. Each room accommodates 2 adults + 1 child or extra bed." },
-  { q: "Are there any hidden charges?", a: "No hidden charges. The only additional cost is 18% GST on the total amount. Children (6-11) and extra beds are ₹1,000/night. Children under 5 stay free." },
+  { q: "Are there any hidden charges?", a: "Ask for a full quote including any boat charge, date adjustments and 18% GST. Children (6-11) and extra beds are ₹1,000/night. Children under 5 stay free." },
   { q: "Is there a difference between weekday and weekend rates?", a: "The base boat rate is slightly higher on Fridays and Saturdays (weekends). The package pricing remains the same." },
   { q: "What payment options are available?", a: "We accept all major credit/debit cards, UPI, net banking, and cash. You only need to pay 20% advance at booking; the balance is paid at the property." },
 ];
@@ -89,8 +89,25 @@ export default function HouseboatPricesPage() {
 
         <div id="group-rates" className="mb-8 scroll-mt-24 rounded-xl bg-amber-50 p-5 text-gray-800">
           <h3 className="font-display text-xl font-bold mb-2">How much for 2, 4 or 6 adults?</h3>
-          <p>For two adults sharing each room, compare one bedroom for two guests, two bedrooms for four, or three bedrooms for six. The table shows the nightly rate for each room.</p>
-          <p className="mt-3">For example, two Standard rooms at ₹15,000 each come to ₹30,000 before tax. This is the room subtotal. Ask for a single quote showing any boat charge, weekend adjustments, extra beds and 18% GST for your dates.</p>
+          <p>For one night with two adults per room, these examples use the Standard rate of ₹15,000 per room. They cover the rooms and 18% GST only.</p>
+          <ul className="my-4 grid gap-3 sm:grid-cols-3">
+            {[
+              { rooms: 1, path: "/rooms/suite-with-river-view" },
+              { rooms: 2, path: "/rooms/double-twin-room-lake-view" },
+              { rooms: 3, path: "/rooms/standard-cabin-on-boat" },
+            ].map(({ rooms, path }) => {
+              const subtotal = 15000 * rooms;
+              const gst = Math.round(subtotal * 0.18);
+              return (
+              <li key={path} className="rounded-lg border border-amber-200 bg-white p-4">
+                <Link href={path} className="underline">{rooms * 2} adults · {rooms} {rooms === 1 ? "room" : "rooms"}</Link>
+                <strong className="block text-xl mt-2">₹{(subtotal + gst).toLocaleString("en-IN")}</strong>
+                <span className="text-sm">₹{subtotal.toLocaleString("en-IN")} + ₹{gst.toLocaleString("en-IN")} GST</span>
+              </li>
+              );
+            })}
+          </ul>
+          <p>For the full boat price, confirm the date, any separate boat charge, weekend adjustment, children’s ages and extra beds. <Link className="underline" href="/group-booking">Compare family and group boats</Link>.</p>
           <p className="mt-3"><Link className="underline font-semibold" href="/overnight-houseboat">See the overnight itinerary</Link> or <Link className="underline font-semibold" href="/booking">request a quote for your group</Link>.</p>
         </div>
 

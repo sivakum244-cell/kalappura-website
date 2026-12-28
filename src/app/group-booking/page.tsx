@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: { absolute: "Group Houseboat Booking in Alleppey | Kalappura" },
+  title: { absolute: "Family & Group Houseboat Booking in Alleppey | Kalappura" },
   description:
-    "Planning an Alleppey houseboat for a large group? Book private 2 & 3 bedroom boats or multiple boats cruising together — all meals, best group rate.",
+    "Compare private houseboats in Alleppey for families and groups. Choose two, three or four bedrooms and request a quote for your dates.",
   keywords: [
     "group houseboat booking alleppey",
     "houseboat for large group kerala",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/group-booking" },
   openGraph: {
     type: "website",
-    title: "Group Houseboat Booking in Alleppey | Kalappura Houseboats",
+    title: "Family & Group Houseboat Booking in Alleppey | Kalappura Houseboats",
     description:
       "Private 2 & 3 bedroom houseboats and multi-boat group cruises in Alleppey. All meals included, coordinated route, best group rate when you book direct.",
     url: "/group-booking",
@@ -94,7 +94,7 @@ export default function GroupBookingPage() {
             <span className="text-white">Group Booking</span>
           </nav>
           <h1 className="font-display text-4xl md:text-5xl font-bold mb-4">
-            Group Houseboat Booking in Alleppey
+            Family & Group Houseboat Booking in Alleppey
           </h1>
           <p className="text-lg text-gray-300 max-w-2xl mx-auto">
             Travelling with a big group? Book a private 3 bedroom houseboat, or multiple boats cruising
@@ -106,7 +106,7 @@ export default function GroupBookingPage() {
       {/* Intro */}
       <section className="max-w-4xl mx-auto px-4 py-14">
         <h2 className="font-display text-2xl font-bold text-gray-900 mb-4">
-          Private Houseboats Built for Groups
+          How many bedrooms does your family need?
         </h2>
         <p className="text-gray-600 leading-relaxed mb-6">
           A houseboat is one of the easiest ways to keep a group together in Alleppey. Instead of
@@ -115,6 +115,7 @@ export default function GroupBookingPage() {
           no one gets left behind.
         </p>
 
+        <p className="mb-6 text-gray-700">Allow one bedroom for each pair of adults who want to share. For four adults and two children, compare the cost of extra beds with a third room. Ask about steps at the jetty and cabin access if anyone needs help boarding. See <Link href="/houseboat-prices#group-rates" className="underline">room costs for four and six adults</Link>.</p>
         <p className="mb-6 rounded-xl border border-gold-200 bg-gold-50 p-4 text-gray-700">Planning for a larger group? <Link href="/four-bedroom-houseboat" className="font-semibold text-gold-700 hover:underline">Explore our new four-bedroom houseboat</Link> and request a tailored quote. Capacity and availability will be confirmed by our team.</p>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="p-5 bg-gray-50 rounded-2xl">
