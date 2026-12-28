@@ -4,9 +4,9 @@ import { ROOMS, SITE_CONFIG } from "@/lib/constants";
 import { formatPrice } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: { absolute: "Alleppey Houseboats | Private Boat House in Alappuzha" },
+  title: { absolute: "Houseboats in Alleppey | Compare Private Boats by Size" },
   description:
-    "Compare private 1–3 bedroom houseboats in Alappuzha, Kerala, and enquire about our new four-bedroom boat. Explore overnight packages and group cruises.",
+    "Compare private houseboats in Alleppey by bedroom count, deck space and sleeping arrangements. Explore options for couples, families and larger groups.",
   keywords: [
     "Alleppey houseboat",
     "Alleppey houseboats",
@@ -66,8 +66,14 @@ export default function AlleppeyHouseboatsPage() {
       {/* Houseboats Grid */}
       <section className="max-w-6xl mx-auto px-4 py-16">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center">
-          Our Houseboat Fleet
+          How to choose the best houseboat in Alleppey for your trip
         </h2>
+        <p className="mx-auto mb-8 max-w-3xl text-gray-700 leading-relaxed">
+          For a couple, start with a <Link href="/rooms/suite-with-river-view" className="underline">single-bedroom houseboat</Link>.
+          {" "}Two bedrooms suit four adults sharing in pairs. Consider a third room if anyone wants their own space.
+          {" "}Our <Link href="/group-booking" className="underline">family houseboat guide</Link> covers children and extra beds.
+          {" "}If a quote covers one room on a larger boat, <Link className="underline" href="/blog/alleppey-houseboat-room-count-private-use">check which spaces are private</Link>.
+        </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {ROOMS.map((room) => (
             <div key={room.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-lg transition-shadow">
