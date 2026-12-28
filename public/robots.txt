@@ -12,6 +12,8 @@ Disallow: /api/*
 Disallow: /booking/success
 Disallow: /payment
 Disallow: /_next/
+Allow: /_next/static/
+Allow: /_next/image
 
 User-Agent: Googlebot
 Allow: /
