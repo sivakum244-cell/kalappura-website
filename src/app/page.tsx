@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HomeContent from "@/components/HomeContent";
-import { FAQS } from "@/lib/constants";
+import { FAQS, SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: { absolute: "Alleppey Houseboat Booking & Prices | Kalappura" },
@@ -88,6 +88,7 @@ export default function Home() {
     url: "https://www.alleppeyhouseboat.online/booking",
     seller: {
       "@type": "LodgingBusiness",
+      "@id": `${process.env.NEXT_PUBLIC_SITE_URL || SITE_URL}/#business`,
       name: "Kalappura Houseboats & Tours",
       url: "https://www.alleppeyhouseboat.online",
     },
