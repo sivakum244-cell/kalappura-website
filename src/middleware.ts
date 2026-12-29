@@ -65,7 +65,13 @@ export function middleware(request: NextRequest) {
   if (host.startsWith("localhost") || host.startsWith("127.0.0.1")) {
     return handleAgentContent(request);
   }
-
+  // TEST ONLY - DO NOT MERGE
+  if (host.includes("vercel.app") && request.nextUrl.pathname === "/") {
+    const response = handleAgentContent(request);
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return response;
+  }
+  
   // 1) vercel.app preview URLs → canonical host
   if (host.includes("vercel.app")) {
     const url = request.nextUrl.clone();
