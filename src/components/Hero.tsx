@@ -105,26 +105,20 @@ export default function Hero() {
             {/* Main Heading — single, properly-spaced H1 (fixes the previous
                 "theBackwatersin" run-together bug caused by adjacent spans with
                 no whitespace). Visible text matches the SEO H1 exactly. */}
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+            <h1
               className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.15] mb-6"
             >
               Private <span className="text-gradient-gold">Alleppey Houseboat</span> Booking — AC Boats with All Meals
-            </motion.h1>
+            </h1>
 
             {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.7 }}
+            <p
               className="text-lg text-white/70 max-w-lg mb-8 leading-relaxed"
             >
               Handcrafted traditional Kerala houseboats with modern luxury on the
               Alleppey backwaters. Wake up to serene waters, savor authentic Kerala cuisine,
               and cruise the backwaters in comfort.
-            </motion.p>
+            </p>
 
             {/* Stats Row */}
             <motion.div
