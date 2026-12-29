@@ -43,7 +43,7 @@ export default function Header() {
       >
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between">
           {/* Logo */}
-          <a href="#hero" className="flex items-center gap-3 group">
+          <a href="#hero" aria-label="Kalappura home" className="flex items-center gap-3 group">
             <div
               className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
                 isScrolled
