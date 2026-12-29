@@ -733,7 +733,7 @@ function BookingContent() {
                 </div>
                 <span className="text-sm text-gray-700 leading-relaxed">
                   I agree to the <a href="/terms" className="text-gold-600 underline">Terms & Conditions</a>,{" "}
-                  <a href="/cancellation" className="text-gold-600 underline">Cancellation Policy</a>, and{" "}
+                  <a href="/cancellation-refund" className="text-gold-600 underline">Cancellation Policy</a>, and{" "}
                   <a href="/privacy" className="text-gold-600 underline">Privacy Policy</a> of Kalappura Houseboats & Tours. *
                 </span>
               </label>
