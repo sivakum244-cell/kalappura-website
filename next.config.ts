@@ -134,6 +134,7 @@ const nextConfig: NextConfig = {
       { source: "/houseboat-monsoon", destination: "/blog/alleppey-houseboat-monsoon-season-guide", permanent: true },
       { source: "/houseboat-december", destination: "/blog/alleppey-houseboat-christmas-new-year-2026", permanent: true },
       { source: "/cancellation-policy", destination: "/cancellation-refund", permanent: true },
+      { source: "/cancellation", destination: "/cancellation-refund", permanent: true },
       { source: "/houseboat-experience", destination: "/overnight-houseboat", permanent: true },
     ];
   },
