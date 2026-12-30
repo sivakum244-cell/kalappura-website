@@ -231,16 +231,18 @@ export default function Hero() {
       </div>
 
       {/* Image Indicators */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex">
         {heroImages.map((_, i) => (
           <button
             key={i}
+            type="button"
             onClick={() => setCurrentImage(i)}
-            className={`transition-all duration-300 rounded-full ${
-              i === currentImage ? "w-8 h-2 bg-gold-400" : "w-2 h-2 bg-white/40 hover:bg-white/60"
-            }`}
+            className="flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             aria-label={`Slide ${i + 1}`}
-          />
+            aria-pressed={i === currentImage}
+            >
+            <span aria-hidden="true" className={`transition-all duration-300 rounded-full ${i === currentImage ? "w-8 h-2 bg-gold-400" : "w-2 h-2 bg-white/40 hover:bg-white/60"}`} />
+          </button>
         ))}
       </div>
 
